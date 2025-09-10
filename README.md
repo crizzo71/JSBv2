@@ -416,12 +416,63 @@ open reports/google-docs/executive-report-OCM-2025-08-06.html
 # Copy and paste into Google Docs for distribution
 ```
 
+## 📋 Board-Focused Reporting (NEW)
+
+**Generate focused reports for specific Kanban boards:**
+
+### Board Discovery and Selection
+```bash
+# Discover available boards for your project
+node simple-board-discovery.js
+
+# Example output:
+# 📋 7. Clusters Service Core Kanban (ID: 21634)
+# 📋 18. OCM Clusters Service (ID: 17975)
+# 📋 21. OCM Core Management (ID: 17291)
+```
+
+### Generate Board-Specific Reports
+```bash
+# Select a specific board (creates board-config.json)
+echo '{"boardId": "21634", "boardName": "Clusters Service Core Kanban", "projectKey": "OCM"}' > board-config.json
+
+# Generate focused board report
+node board-report.js
+
+# Generate Google Docs friendly version
+node board-report-html.js
+```
+
+### Board Report Features
+- **🎯 Precise Targeting** - Only issues from the selected board
+- **⚡ Board-Specific Velocity** - Throughput calculated from board items only
+- **📊 Board Analytics** - Issue types and team distribution for the board
+- **🔗 Clickable Links** - Direct links to all Jira issues
+- **📱 Google Docs Ready** - Professional HTML format for executive sharing
+
+### Generated Board Reports
+```
+reports/
+├── markdown/
+│   └── board-report-21634-2025-09-09.md       # Focused board report
+└── google-docs/
+    └── board-report-21634-2025-09-09.html     # Google Docs ready
+```
+
+**Board Report Path Example:**
+`/Users/christinerizzo/Claude/Jira-Status-Builder/reports/google-docs/board-report-21634-2025-09-09.html`
+
 ## 📈 Sample Output
 
-**Velocity Metrics:**
+**Project-Wide Metrics:**
 - Average: 15 items/week
 - Trend: Increasing
 - Recent performance tracking
+
+**Board-Focused Metrics:**
+- Board: Clusters Service Core Kanban
+- Weekly Throughput: 128 items (High velocity)
+- Team Distribution: Ciaran Roche (51), Elad Tabak (22), Rafael Benevides (22)
 
 **Issue Breakdown:**
 - 23 completed issues

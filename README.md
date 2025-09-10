@@ -1,6 +1,6 @@
 # Jira Executive Report Generator
 
-A powerful Node.js application that generates executive weekly reports from Red Hat Jira data with **Epic-first hierarchy** and advanced workflow automation. Creates comprehensive reports combining automated Jira metrics with manual team input, designed specifically for Red Hat's Multi-Cluster Management Engineering team requirements.
+A powerful Node.js application that generates executive weekly reports from Red Hat Jira data with **Epic-enhanced board reporting** and advanced workflow automation. Features comprehensive Epic-first organization with parent-child relationships, board-specific targeting, and Google Docs compatibility. Designed specifically for Red Hat's Multi-Cluster Management Engineering team requirements.
 
 **✨ NEW: Claude Workflow Integration** - Advanced workspace management with activity tracking, multi-agent coordination, and workflow automation commands.
 
@@ -21,11 +21,14 @@ npm start
 
 ## ✨ Key Features
 
-### 📊 **Epic-First Hierarchy Reports**
-- **🎯 Epic-Focused Structure** - Reports organized by Epics with Stories/Tasks grouped below
-- **📈 Epic Progress Tracking** - Visual progress bars with completion percentages
-- **🔗 Issue Relationships** - Clear parent-child relationships and Epic associations
-- **📋 Comprehensive Metadata** - Status, priority, assignee, and update dates for all issues
+### 📊 **Epic-Enhanced Board Reporting**
+- **🎯 Epic-First Organization** - Issues grouped by parent Epic relationships with full titles
+- **📊 Epic Progress Tracking** - Visual progress bars with completion percentages
+- **🔗 Epic Links & Titles** - Displays Epic keys with full Epic names (e.g., "OCM-17012 - OCM: Hotfix Rehearsals")
+- **⚡ Smart Date Filtering** - Last 7 days activity using JQL `updated >= "YYYY-MM-DD"`
+- **🎯 Board-Specific Focus** - Precise targeting of individual Kanban boards
+- **🔍 Multi-Pattern Epic Detection** - Supports parent field, epic field, custom fields, and issue links
+- **📱 Google Docs Compatibility** - Epic information preserved in HTML format for executive sharing
 
 ### 🔄 **Advanced Workflow Management** 
 - **🤖 Claude Workflow Integration** - Multi-agent coordination and activity tracking
@@ -280,6 +283,13 @@ The HTML format includes:
 | `npm run report:html` | Generate HTML format only |
 | `npm run report:text` | Generate plain text format only |
 
+### 📋 **Epic-Enhanced Board Reporting** ✨
+| Command | Purpose |
+|---------|---------|
+| `node simple-board-discovery.js` | Discover available Kanban boards |
+| `node board-report.js` | Generate Epic-enhanced board report (Markdown) |
+| `node board-report-html.js` | Generate Epic-enhanced board report (Google Docs HTML) |
+
 ### 🔄 **Workflow Management** ✨ NEW
 | Command | Purpose |
 |---------|---------|
@@ -321,6 +331,9 @@ jira_reeport/
 ├── 🌐 server.js                   # Express server for web UI
 ├── 🔄 activity-tracker.js         # Workspace activity tracking ✨ NEW
 ├── ⚡ workflow-commands.js        # Claude Workflow integration ✨ NEW
+├── 🔍 simple-board-discovery.js   # Board discovery tool ✨ NEW
+├── 📋 board-report.js             # Epic-enhanced board reporting ✨ NEW
+├── 🎨 board-report-html.js        # Epic-aware Google Docs HTML generation ✨ NEW
 ├── 📄 workspace-activity.json     # Activity tracking data ✨ NEW
 ├── 📄 jira-workspace-config.json  # Workspace configuration ✨ NEW
 ├── 📁 templates/
@@ -416,9 +429,33 @@ open reports/google-docs/executive-report-OCM-2025-08-06.html
 # Copy and paste into Google Docs for distribution
 ```
 
-## 📋 Board-Focused Reporting (NEW)
+### Epic-Enhanced Board Workflow (NEW) ✨
+```bash
+# 1. Discover available boards for your project
+node simple-board-discovery.js
+# Shows all Kanban boards with IDs (e.g., "21634: Clusters Service Core Kanban")
 
-**Generate focused reports for specific Kanban boards:**
+# 2. Configure specific board for Epic-enhanced reporting
+echo '{"boardId": "21634", "boardName": "Clusters Service Core Kanban", "projectKey": "OCM"}' > board-config.json
+
+# 3. Generate Epic-organized board report
+node board-report.js
+# Creates: reports/markdown/board-report-21634-2025-09-09.md
+# Features: Epic relationships, 7-day date filtering, board-specific metrics
+
+# 4. Create Google Docs version with Epic information
+node board-report-html.js
+# Creates: reports/google-docs/board-report-21634-2025-09-09.html
+# Features: Epic titles preserved, professional styling, executive-ready
+
+# 5. Share Epic-enhanced report
+open reports/google-docs/board-report-21634-2025-09-09.html
+# Copy and paste into Google Docs - Epic information included!
+```
+
+## 📋 Epic-Enhanced Board Reporting (NEW)
+
+**Generate Epic-focused reports for specific Kanban boards with comprehensive parent-child relationships:**
 
 ### Board Discovery and Selection
 ```bash
@@ -431,35 +468,57 @@ node simple-board-discovery.js
 # 📋 21. OCM Core Management (ID: 17291)
 ```
 
-### Generate Board-Specific Reports
+### Epic-Enhanced Board Reports
 ```bash
 # Select a specific board (creates board-config.json)
 echo '{"boardId": "21634", "boardName": "Clusters Service Core Kanban", "projectKey": "OCM"}' > board-config.json
 
-# Generate focused board report
+# Generate Epic-enhanced board report with date filtering
 node board-report.js
 
-# Generate Google Docs friendly version
+# Generate Google Docs friendly version with Epic information
 node board-report-html.js
 ```
 
-### Board Report Features
-- **🎯 Precise Targeting** - Only issues from the selected board
-- **⚡ Board-Specific Velocity** - Throughput calculated from board items only
-- **📊 Board Analytics** - Issue types and team distribution for the board
-- **🔗 Clickable Links** - Direct links to all Jira issues
-- **📱 Google Docs Ready** - Professional HTML format for executive sharing
+### Epic-Enhanced Features ✨
+- **🎯 Epic-First Organization** - Issues grouped by parent Epic relationships
+- **📊 Epic Progress Tracking** - Shows Epic titles and completion status
+- **🔗 Epic Links & Titles** - Displays Epic keys with full titles (e.g., "OCM-17012 - OCM: Hotfix Rehearsals")
+- **⚡ Smart Date Filtering** - Last 7 days activity using `updated >= "YYYY-MM-DD"` JQL
+- **🎯 Board-Specific Targeting** - Only issues from the selected board
+- **📱 Google Docs Compatible** - Epic information preserved in HTML format
+- **🔍 Multi-Pattern Epic Detection** - Supports parent, epic field, custom fields, and issue links
 
-### Generated Board Reports
+### Epic Detection Methods
+The system automatically detects Epic relationships through:
+- **Parent Field**: `issue.fields.parent.key`
+- **Epic Field**: `issue.fields.epic.key` with titles from `epic.name` or `epic.summary`
+- **Custom Fields**: `issue.fields.customfield_12311140` (Epic Link)
+- **Issue Links**: Epic-Story relationships via `issuelinks`
+
+### Generated Epic-Enhanced Reports
 ```
 reports/
 ├── markdown/
-│   └── board-report-21634-2025-09-09.md       # Focused board report
+│   └── board-report-21634-2025-09-09.md       # Epic-organized board report
 └── google-docs/
-    └── board-report-21634-2025-09-09.html     # Google Docs ready
+    └── board-report-21634-2025-09-09.html     # Epic-aware Google Docs format
 ```
 
-**Board Report Path Example:**
+### Sample Epic-Enhanced Output
+```markdown
+## 2.0 Completed Work (17 items)
+
+- [OCM-17469](https://issues.redhat.com/browse/OCM-17469) - Feature toggle maintenance
+  *Story | John Doe | 2025-09-09*
+  *Epic: [OCM-17467](https://issues.redhat.com/browse/OCM-17467) - OCM: Hotfix Rehearsals*
+
+- [OCM-17012](https://issues.redhat.com/browse/OCM-17012) - Database migration scripts
+  *Task | Jane Smith | 2025-09-08*
+  *Epic: [OCM-17013](https://issues.redhat.com/browse/OCM-17013) - OCM: Hotfix Rehearsals*
+```
+
+**Epic Report Path Example:**
 `/Users/christinerizzo/Claude/Jira-Status-Builder/reports/google-docs/board-report-21634-2025-09-09.html`
 
 ## 📈 Sample Output

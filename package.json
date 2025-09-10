@@ -1,7 +1,7 @@
 {
-  "name": "jira-executive-reports",
-  "version": "2.0.0",
-  "description": "Advanced Jira executive report generator with board-focused analytics, Epic progress tracking, and pretty links for Red Hat teams",
+  "name": "jira-status-builder",
+  "version": "3.0.0",
+  "description": "Simple Jira executive report generator for Red Hat teams - focused on essential reporting without analytics complexity",
   "main": "index.js",
   "homepage": "https://github.com/crizzo71/Jira-Status-Builder",
   "repository": {
@@ -13,10 +13,6 @@
   },
   "scripts": {
     "start": "node index.js report",
-    "server": "node server.js",
-    "ui": "cd ui && npm run dev",
-    "dev": "concurrently \"npm run server\" \"npm run ui\"",
-    "build": "cd ui && npm run build",
     "report": "node index.js report",
     "report:all": "node index.js report --format=all",
     "report:html": "node index.js report --format=html",
@@ -27,11 +23,6 @@
     "init": "node index.js init",
     "input": "node index.js input",
     "component": "node index.js component",
-    "enhanced": "node enhanced-cli.js",
-    "enhanced:security": "node enhanced-cli.js security",
-    "enhanced:assign": "node enhanced-cli.js assign",
-    "enhanced:export": "node enhanced-cli.js export",
-    "enhanced:query": "node enhanced-cli.js query",
     "prime": "node index.js workflow /jira-prime",
     "status": "node index.js workflow /jira-status",
     "sync": "node index.js workflow /jira-sync",
@@ -46,10 +37,7 @@
     "agile",
     "kanban",
     "scrum",
-    "velocity",
     "epic-tracking",
-    "team-metrics",
-    "board-analytics",
     "jira-api",
     "open-cluster-management"
   ],
@@ -62,11 +50,7 @@
   },
   "dependencies": {
     "dotenv": "^16.3.0",
-    "handlebars": "^4.7.8",
-    "express": "^4.18.2",
-    "socket.io": "^4.7.2",
-    "cors": "^2.8.5",
-    "concurrently": "^8.2.0"
+    "handlebars": "^4.7.8"
   },
   "devDependencies": {},
   "peerDependencies": {},

@@ -1,8 +1,8 @@
-# Jira Executive Report Generator
+# Jira Status Builder
 
-A powerful Node.js application that generates executive weekly reports from Red Hat Jira data with **Epic-enhanced board reporting** and advanced workflow automation. Features comprehensive Epic-first organization with parent-child relationships, board-specific targeting, and Google Docs compatibility. Designed specifically for Red Hat's Multi-Cluster Management Engineering team requirements.
+A simple, focused Node.js application that generates executive weekly reports from Red Hat Jira data. Clean implementation focused on essential reporting without analytics complexity. Designed specifically for Red Hat's Multi-Cluster Management Engineering team requirements.
 
-**✨ NEW: Claude Workflow Integration** - Advanced workspace management with activity tracking, multi-agent coordination, and workflow automation commands.
+**✨ Simplified Core** - Removed analytics dashboard and complex features. Focus on reliable executive reporting.
 
 ## 🚀 Quick Start
 
@@ -10,43 +10,33 @@ A powerful Node.js application that generates executive weekly reports from Red 
 # First time setup
 cp .env.example .env
 # Add your JIRA_API_TOKEN to .env
-npm install
+yarn install
 
 # Select your project and board
-npm run select
+yarn run select
 
 # Generate your first report
-npm start
+yarn start
 ```
 
 ## ✨ Key Features
 
-### 📊 **Epic-Enhanced Board Reporting**
-- **🎯 Epic-First Organization** - Issues grouped by parent Epic relationships with full titles
-- **📊 Epic Progress Tracking** - Visual progress bars with completion percentages
-- **🔗 Epic Links & Titles** - Displays Epic keys with full Epic names (e.g., "OCM-17012 - OCM: Hotfix Rehearsals")
-- **⚡ Smart Date Filtering** - Last 7 days activity using JQL `updated >= "YYYY-MM-DD"`
-- **🎯 Board-Specific Focus** - Precise targeting of individual Kanban boards
-- **🔍 Multi-Pattern Epic Detection** - Supports parent field, epic field, custom fields, and issue links
-- **📱 Google Docs Compatibility** - Epic information preserved in HTML format for executive sharing
+### 📊 **Board Reporting**
+- **🎯 Epic Organization** - Issues grouped by parent Epic relationships
+- **🔗 Epic Links & Titles** - Display Epic keys with full Epic names
+- **⚡ Smart Date Filtering** - Recent activity tracking
+- **🎯 Board-Specific Focus** - Target individual Kanban boards
+- **📱 Google Docs Compatibility** - Clean HTML format for executive sharing
 
-### 🔄 **Advanced Workflow Management** 
-- **🤖 Claude Workflow Integration** - Multi-agent coordination and activity tracking
-- **📊 Workspace Analytics** - Comprehensive activity logging and performance metrics
-- **⚡ Workflow Commands** - `/jira-prime`, `/jira-status`, `/jira-health`, `/jira-sync`
-- **🔍 Health Monitoring** - Automated workspace health checks and recommendations
+### 🎯 **Project Management**
+- **🎯 Interactive Project Selection** - Choose from Red Hat Jira projects
+- **📊 Board Selection** - Single boards or manual board IDs
+- **🔄 Data Processing** - Clean issue organization and deduplication
 
-### 🎯 **Project & Data Management**
-- **🎯 Interactive Project Selection** - Choose from 920+ Red Hat Jira projects
-- **📊 Advanced Board Selection** - Single boards, multiple boards, manual board IDs, or project-wide queries
-- **🆔 Manual Board ID Input** - Enter specific board IDs for precise board targeting
-- **🔄 Data Deduplication** - Automatically removes duplicate issues across multiple boards
-
-### 📄 **Multi-Format Reports & Export**
-- **📄 Shareable Formats** - Generate reports in Markdown, HTML (Google Docs), and Plain Text
-- **⚡ Smart Velocity Calculation** - Board-focused automated throughput metrics over 6 periods
-- **💾 Multiple Export Formats** - JSON, CSV, Markdown, HTML, and Plain Text reports
-- **🎭 Manual Input Integration** - Collect team morale, celebrations, and milestones
+### 📄 **Report Generation**
+- **📄 Multiple Formats** - Markdown, HTML (Google Docs), and Plain Text
+- **⚡ Velocity Calculation** - Automated throughput metrics
+- **🎭 Manual Input** - Team context and celebrations
 
 ### 🔐 **Enterprise Features**
 - **🔐 Secure PAT Authentication** - Uses Personal Access Tokens for Red Hat SSO

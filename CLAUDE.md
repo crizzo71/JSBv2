@@ -1,15 +1,15 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with the Jira Executive Report Generator.
+This file provides guidance to Claude Code (claude.ai/code) when working with the Jira Status Builder.
 
 ## Project Overview
 
-The Jira Executive Report Generator is a Node.js application that creates comprehensive executive weekly reports from Red Hat Jira data. It combines automated Jira metrics with manual team input, specifically designed for Red Hat's Multi-Cluster Management Engineering team requirements.
+The Jira Status Builder is a simplified Node.js application that creates executive weekly reports from Red Hat Jira data. Focused on essential reporting functionality without analytics complexity, specifically designed for Red Hat's Multi-Cluster Management Engineering team requirements.
 
 ## Key Information
 
 - **Language**: Node.js (ES Modules)
-- **Version**: 2.0.0
+- **Version**: 3.0.0
 - **Node Version**: >=16.0.0
 - **Author**: Christina Rizzo <christina.rizzo@redhat.com>
 - **License**: MIT
@@ -19,7 +19,7 @@ The Jira Executive Report Generator is a Node.js application that creates compre
 ### Setup
 ```bash
 # Install dependencies
-npm install
+yarn install
 
 # Copy environment template
 cp .env.example .env
@@ -29,34 +29,31 @@ cp .env.example .env
 ### Main Commands
 ```bash
 # Interactive project and board selection
-npm run select
+yarn run select
 
 # Generate standard markdown report
-npm start
+yarn start
 # or
-npm run report
+yarn run report
 
 # Generate all formats (Markdown, HTML, Plain Text)
-npm run report:all
+yarn run report:all
 
 # Generate specific formats
-npm run report:html    # HTML for Google Docs
-npm run report:text    # Plain text format
+yarn run report:html    # HTML for Google Docs
+yarn run report:text    # Plain text format
 
 # Collect manual qualitative data
-npm run input
+yarn run input
 
 # Initialize Jira CLI (if needed)
-npm run init
+yarn run init
 ```
 
 ### Development
 ```bash
-# Development mode (same as npm start)
-npm run dev
-
 # Quick report generation
-npm run quick
+yarn run quick
 ```
 
 ## Architecture
